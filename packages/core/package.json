@@ -1,0 +1,26 @@
+{
+  "name": "@gala/core",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p .",
+    "lint": "eslint src",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@gala/database": "workspace:*",
+    "@gala/validation": "workspace:*"
+  },
+  "peerDependencies": { "@supabase/supabase-js": "^2.119.0" },
+  "devDependencies": {
+    "@gala/config": "workspace:*",
+    "@supabase/supabase-js": "2.119.0",
+    "eslint": "9.39.5",
+    "typescript": "6.0.3",
+    "vitest": "5.1.0"
+  }
+}

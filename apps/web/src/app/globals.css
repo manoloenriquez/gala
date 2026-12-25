@@ -1,0 +1,323 @@
+@import "tailwindcss";
+
+/* Gala tokens — mirror packages/brand/src/tokens.ts. Light is the default; dark follows the system. */
+:root {
+  color-scheme: light dark;
+  --bg: #fbfaf7;
+  --surface: #ffffff;
+  --surface-muted: #f3f1ec;
+  --surface-sunken: #ece9e2;
+  --label: #1c1a17;
+  --label-2: #6b665e;
+  --label-3: #9a948a;
+  --separator: rgba(28, 26, 23, 0.08);
+  --separator-strong: rgba(28, 26, 23, 0.16);
+  --accent: #c2452a;
+  --accent-pressed: #a73a23;
+  --on-accent: #ffffff;
+  --accent-soft: rgba(194, 69, 42, 0.1);
+  --success: #2f7d4f;
+  --warning: #a86a12;
+  --danger: #b3261e;
+  --scrim: rgba(14, 13, 12, 0.45);
+  --chrome: rgba(251, 250, 247, 0.78);
+  --shadow-float: 0 1px 2px rgba(28, 26, 23, 0.06), 0 8px 24px rgba(28, 26, 23, 0.08);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e0d0c;
+    --surface: #171614;
+    --surface-muted: #211f1c;
+    --surface-sunken: #2a2724;
+    --label: #f4f1ec;
+    --label-2: #a8a29a;
+    --label-3: #77716a;
+    --separator: rgba(244, 241, 236, 0.1);
+    --separator-strong: rgba(244, 241, 236, 0.18);
+    --accent: #ee6a4c;
+    --accent-pressed: #d85a3d;
+    --on-accent: #1a0a05;
+    --accent-soft: rgba(238, 106, 76, 0.16);
+    --success: #5dbb83;
+    --warning: #e0a247;
+    --danger: #f2726a;
+    --scrim: rgba(0, 0, 0, 0.6);
+    --chrome: rgba(14, 13, 12, 0.72);
+    --shadow-float: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e0d0c;
+  --surface: #171614;
+  --surface-muted: #211f1c;
+  --surface-sunken: #2a2724;
+  --label: #f4f1ec;
+  --label-2: #a8a29a;
+  --label-3: #77716a;
+  --separator: rgba(244, 241, 236, 0.1);
+  --separator-strong: rgba(244, 241, 236, 0.18);
+  --accent: #ee6a4c;
+  --accent-pressed: #d85a3d;
+  --on-accent: #1a0a05;
+  --accent-soft: rgba(238, 106, 76, 0.16);
+  --success: #5dbb83;
+  --warning: #e0a247;
+  --danger: #f2726a;
+  --scrim: rgba(0, 0, 0, 0.6);
+  --chrome: rgba(14, 13, 12, 0.72);
+  --shadow-float: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-muted: var(--surface-muted);
+  --color-sunken: var(--surface-sunken);
+  --color-label: var(--label);
+  --color-label-2: var(--label-2);
+  --color-label-3: var(--label-3);
+  --color-separator: var(--separator);
+  --color-separator-strong: var(--separator-strong);
+  --color-accent: var(--accent);
+  --color-accent-pressed: var(--accent-pressed);
+  --color-on-accent: var(--on-accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  --radius-card: 12px;
+  --radius-sheet: 24px;
+  --shadow-float: var(--shadow-float);
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    background: var(--bg);
+    color: var(--label);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.5;
+    letter-spacing: -0.006em;
+  }
+  ::selection {
+    background: var(--accent-soft);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  img {
+    -webkit-user-drag: none;
+  }
+}
+
+@layer components {
+  /* Display type: Instrument Serif, tight leading, negative tracking that grows with size. */
+  .type-display {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(2.25rem, 4.6vw, 4rem);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+  }
+  .type-title1 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(1.875rem, 3vw, 2.5rem);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+  }
+  .type-title2 {
+    font-size: 1.375rem;
+    line-height: 1.25;
+    font-weight: 600;
+    letter-spacing: -0.014em;
+  }
+  .type-eyebrow {
+    font-size: 0.75rem;
+    line-height: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--label-2);
+  }
+
+  /* Pressable: feedback on press-down, not release. */
+  .pressable {
+    transition: transform 120ms var(--ease-out-soft), background-color 160ms ease, color 160ms ease, opacity 160ms ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .pressable:active {
+    transform: scale(0.97);
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 2.25rem;
+    padding: 0 0.875rem;
+    border-radius: 999px;
+    background: var(--surface-muted);
+    color: var(--label);
+    font-size: 0.875rem;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .chip[aria-pressed="true"],
+  .chip[aria-current="true"],
+  .chip[data-active="true"] {
+    background: var(--label);
+    color: var(--bg);
+  }
+  @media (hover: hover) {
+    .chip:hover:not([aria-pressed="true"]):not([data-active="true"]):not([aria-current="true"]) {
+      background: var(--surface-sunken);
+    }
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0 1.125rem;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    letter-spacing: -0.01em;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  .btn-primary:hover {
+    background: var(--accent-pressed);
+  }
+  .btn-secondary {
+    background: var(--surface-muted);
+    color: var(--label);
+  }
+  .btn-secondary:hover {
+    background: var(--surface-sunken);
+  }
+  .btn-ghost {
+    color: var(--label);
+  }
+  .btn-ghost:hover {
+    background: var(--surface-muted);
+  }
+  .btn-danger {
+    background: color-mix(in srgb, var(--danger) 12%, transparent);
+    color: var(--danger);
+  }
+  .btn:disabled,
+  .btn[aria-disabled="true"] {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  .field {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.625rem 0.875rem;
+    border-radius: 12px;
+    background: var(--surface-muted);
+    color: var(--label);
+    border: 1px solid transparent;
+    font-size: 1rem;
+    transition: border-color 160ms ease, background-color 160ms ease;
+  }
+  .field::placeholder {
+    color: var(--label-3);
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--separator-strong);
+    background: var(--surface);
+  }
+  .field[aria-invalid="true"] {
+    border-color: var(--danger);
+  }
+
+  /* Translucent floating chrome; content scrolls underneath. */
+  .chrome {
+    background: var(--chrome);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+  }
+
+  .skeleton {
+    background: linear-gradient(90deg, var(--surface-muted) 0%, var(--surface-sunken) 50%, var(--surface-muted) 100%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s ease-in-out infinite;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .fade-in {
+    animation: fade-in 220ms var(--ease-out-soft) both;
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .pressable:active {
+    transform: none;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .chrome {
+    background: var(--bg);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@media (prefers-contrast: more) {
+  :root {
+    --separator: var(--separator-strong);
+    --label-2: var(--label);
+  }
+}
